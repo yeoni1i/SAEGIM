@@ -1,12 +1,12 @@
-package com.cotereview.card.service;
+package com.cotereview.domain.card.service;
 
-import com.cotereview.card.dto.CardDtos.*;
-import com.cotereview.card.entity.Problem;
-import com.cotereview.card.entity.ReviewCard;
-import com.cotereview.card.entity.ReviewLog;
-import com.cotereview.card.repository.ProblemRepository;
-import com.cotereview.card.repository.ReviewCardRepository;
-import com.cotereview.card.repository.ReviewLogRepository;
+import com.cotereview.domain.card.dto.CardDtos.*;
+import com.cotereview.domain.card.entity.Problem;
+import com.cotereview.domain.card.entity.ReviewCard;
+import com.cotereview.domain.card.entity.ReviewLog;
+import com.cotereview.domain.card.repository.ProblemRepository;
+import com.cotereview.domain.card.repository.ReviewCardRepository;
+import com.cotereview.domain.card.repository.ReviewLogRepository;
 import com.cotereview.config.ApiException;
 import com.cotereview.domain.CardStatus;
 import com.cotereview.domain.ProblemLink;
@@ -143,6 +143,23 @@ public class CardService {
         List<ReviewCard> old = due(userId, today).stream().filter(card -> isLongOverdue(card, today)).toList();
         old.forEach(ReviewCard::pause);
         return old.size();
+    }
+
+    // 향후 7일간 복습 예정 문제 조회
+    @Transactional(readOnly = true)
+    public List<CardResponse> upcoming(Long userId) {
+
+        LocalDate today = today(user(userId));
+
+        LocalDate start = today.plusDays(1);
+        LocalDate end = today.plusDays(7);
+
+        return cards
+                .findByUserIdAndStatusAndNextReviewOnBetweenOrderByNextReviewOnAscIdAsc(
+                        userId, CardStatus.ACTIVE, start, end)
+                .stream()
+                .map(CardResponse::of)
+                .toList();
     }
 
     private List<ReviewCard> due(Long userId, LocalDate today) {

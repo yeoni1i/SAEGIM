@@ -1,7 +1,7 @@
-package com.cotereview.card.controller;
+package com.cotereview.domain.card.controller;
 
-import com.cotereview.card.dto.CardDtos.*;
-import com.cotereview.card.service.CardService;
+import com.cotereview.domain.card.dto.CardDtos.*;
+import com.cotereview.domain.card.service.CardService;
 import com.cotereview.domain.CardStatus;
 import com.cotereview.domain.ProblemLink.Site;
 import jakarta.validation.Valid;
@@ -67,5 +67,13 @@ public class CardController {
     @PostMapping("/reviews/pause-overdue")
     public Map<String, Integer> pauseOverdue(@AuthenticationPrincipal Long userId) {
         return Map.of("paused", service.pauseLongOverdue(userId));
+    }
+
+    // 복습 예정 문제 조회
+    @GetMapping("/reviews/upcoming")
+    public List<CardResponse> upcoming(
+            @AuthenticationPrincipal Long userId) {
+
+        return service.upcoming(userId);
     }
 }

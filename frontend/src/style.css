@@ -126,3 +126,166 @@ input[type=number], input[type=date] { max-width: 200px; }
   .results button { flex-direction: row; justify-content: space-between; padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* =========================
+   복습 예정 문제
+========================= */
+
+.upcoming-section {
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.upcoming-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.upcoming-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* 상단 복습 일정 통계 */
+
+.upcoming-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.upcoming-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f0f8fc;
+}
+
+.upcoming-stat > span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.upcoming-stat strong {
+  font-size: 28px;
+  color: #319bc8;
+}
+
+.upcoming-stat small {
+  margin-left: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+/* 날짜별 그룹 */
+
+.upcoming-group {
+  margin-top: 24px;
+}
+
+.upcoming-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* 개별 문제 카드 */
+
+.upcoming-card {
+  padding: 18px;
+  margin-bottom: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.upcoming-card:hover {
+  border-color: #4daed7;
+}
+
+.upcoming-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.upcoming-card-top p {
+  margin: 5px 0 0;
+}
+
+.upcoming-dday {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #e8f5fc;
+  color: #278cb7;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 복습 단계 */
+
+.upcoming-stage {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.upcoming-progress {
+  display: flex;
+  gap: 5px;
+}
+
+.upcoming-progress span {
+  flex: 1;
+  height: 6px;
+  border-radius: 10px;
+  background: #e5e9ed;
+}
+
+.upcoming-progress .completed {
+  background: #176b96;
+}
+
+.upcoming-progress .current {
+  background: #9adbf4;
+}
+
+/* 빈 목록 */
+
+.upcoming-empty {
+  padding: 24px 12px;
+  text-align: center;
+}
+
+/* 모바일 반응형 */
+
+@media (max-width: 600px) {
+  .upcoming-section {
+    padding: 16px;
+  }
+
+  .upcoming-summary {
+    gap: 8px;
+  }
+
+  .upcoming-stat {
+    padding: 12px;
+  }
+
+  .upcoming-stat strong {
+    font-size: 22px;
+  }
+}
