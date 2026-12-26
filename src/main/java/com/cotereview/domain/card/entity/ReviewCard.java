@@ -1,4 +1,4 @@
-package com.cotereview.card.entity;
+package com.cotereview.domain.card.entity;
 
 import com.cotereview.domain.CardStatus;
 import com.cotereview.domain.ReviewPolicy;

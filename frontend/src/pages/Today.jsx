@@ -3,10 +3,30 @@ import { api } from '../api.js';
 import Curve from '../Curve.jsx';
 import { daysBetween, mode } from '../policy.js';
 import { SITES } from '../sites.js';
+import UpcomingReviews from './UpcomingReviews.jsx';
 
 export default function Today({ notify, fail }) {
   const [data, setData] = useState(null);
-  const load = useCallback(() => { api.get('/api/reviews/today').then(setData).catch(fail); }, [fail]);
+  const [upcoming, setUpcoming] = useState(null);
+  const [upcomingError, setUpcomingError] = useState(false);
+
+  const load = useCallback(() => {
+    // 오늘 복습 문제 조회
+    api.get('/api/reviews/today')
+        .then(setData)
+        .catch(fail);
+
+    // 복습 예정 문제 조회
+    setUpcomingError(false);
+
+    api.get('/api/reviews/upcoming')
+        .then(setUpcoming)
+        .catch(error => {
+          setUpcomingError(true);
+          fail(error);
+        });
+
+  }, [fail]);
   useEffect(() => {
     load();
     const refresh = () => { if (document.visibilityState === 'visible') load(); };
@@ -64,6 +84,19 @@ export default function Today({ notify, fail }) {
         </ul>
         {waiting > 0 && (
           <p className="sub">하루 상한을 넘은 {waiting}개는 다음 날로 넘겼어요. 상한은 <a href="#options">설정</a>에서 바꿀 수 있어요.</p>
+        )}
+        {upcomingError ? (
+            <div className="upcoming-section">
+              <p>복습 예정 문제를 불러오지 못했어요.</p>
+              <button onClick={load}>다시 시도</button>
+            </div>
+        ) : upcoming === null ? (
+            <p className="sub">복습 일정을 불러오는 중…</p>
+        ) : (
+            <UpcomingReviews
+                cards={upcoming}
+                today={data.today}
+            />
         )}
       </section>
     </main>

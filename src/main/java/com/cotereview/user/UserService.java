@@ -1,7 +1,7 @@
 package com.cotereview.user;
 
-import com.cotereview.card.repository.ReviewCardRepository;
-import com.cotereview.card.repository.ReviewLogRepository;
+import com.cotereview.domain.card.repository.ReviewCardRepository;
+import com.cotereview.domain.card.repository.ReviewLogRepository;
 import com.cotereview.config.ApiException;
 import com.cotereview.notify.NotificationLogRepository;
 import com.cotereview.notify.PushSubscriptionRepository;

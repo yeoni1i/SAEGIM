@@ -1,4 +1,4 @@
-package com.cotereview.card.entity;
+package com.cotereview.domain.card.entity;
 
 import com.cotereview.domain.ProblemLink;
 import com.cotereview.domain.ProblemLink.Site;

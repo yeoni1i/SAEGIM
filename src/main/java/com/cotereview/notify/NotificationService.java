@@ -1,8 +1,8 @@
 package com.cotereview.notify;
 
-import com.cotereview.card.dto.CardDtos.CardResponse;
-import com.cotereview.card.dto.CardDtos.TodayResponse;
-import com.cotereview.card.service.CardService;
+import com.cotereview.domain.card.dto.CardDtos.CardResponse;
+import com.cotereview.domain.card.dto.CardDtos.TodayResponse;
+import com.cotereview.domain.card.service.CardService;
 import com.cotereview.config.AppProperties;
 import com.cotereview.notify.NotificationLog.*;
 import com.cotereview.user.User;

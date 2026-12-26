@@ -1,7 +1,7 @@
-package com.cotereview.card.dto;
+package com.cotereview.domain.card.dto;
 
-import com.cotereview.card.entity.Problem;
-import com.cotereview.card.entity.ReviewCard;
+import com.cotereview.domain.card.entity.Problem;
+import com.cotereview.domain.card.entity.ReviewCard;
 import com.cotereview.domain.CardStatus;
 import com.cotereview.domain.ProblemLink.Site;
 import com.cotereview.domain.ReviewResult;

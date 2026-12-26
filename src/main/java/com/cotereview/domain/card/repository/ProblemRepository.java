@@ -1,6 +1,6 @@
-package com.cotereview.card.repository;
+package com.cotereview.domain.card.repository;
 
-import com.cotereview.card.entity.Problem;
+import com.cotereview.domain.card.entity.Problem;
 import com.cotereview.domain.ProblemLink.Site;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
