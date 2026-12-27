@@ -49,16 +49,46 @@ export default function Problems({ notify, fail }) {
       <ul className="list">
         {cards?.map((card) => (
           <li key={card.id}>
-            <button className="row" aria-expanded={open === card.id} onClick={() => setOpen(open === card.id ? null : card.id)}>
-              <span className="row-main">
-                <strong>{card.title}</strong>
-                <span className="sub">{[SITES[card.site], card.category].filter(Boolean).join(' · ')}</span>
-              </span>
-              <span className="row-side">
-                <span>{card.status === 'ACTIVE' ? `${card.stage}단계` : STATUS[card.status]}</span>
-                {card.status === 'ACTIVE' && <span className="sub">다음 복습 {niceDay(card.nextReviewOn)}</span>}
-              </span>
-            </button>
+            <div className="problem-list-row">
+
+    <a className="row" href={`#review-${card.id}`}>
+
+        <span className="row-main">
+            <strong>{card.title}</strong>
+
+            <span className="sub">
+                {[SITES[card.site], card.category]
+                    .filter(Boolean).join(' · ')}
+            </span>
+        </span>
+
+        <span className="row-side">
+            <span>
+                {card.status === 'ACTIVE'
+                    ? `${card.stage}단계`
+                    : STATUS[card.status]}
+            </span>
+
+            {card.status === 'ACTIVE' && card.nextReviewOn && (
+                <span className="sub">
+                    다음 복습 {niceDay(card.nextReviewOn)}
+                </span>
+            )}
+        </span>
+    </a>
+
+    <button
+        type="button"
+        className="manage-button"
+        aria-expanded={open === card.id}
+        onClick={() => setOpen(
+            open === card.id ? null : card.id
+        )}
+    >
+        {open === card.id ? '닫기' : '관리'}
+    </button>
+
+</div>
             {open === card.id && (
               <Detail card={card} notify={notify} fail={fail}
                 onChange={() => { reload(); }} onDelete={() => { setOpen(null); reload(); }} />

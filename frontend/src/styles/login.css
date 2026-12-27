@@ -1,0 +1,343 @@
+/* 비로그인 랜딩 및 로그인 화면 */
+.login.landing {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: light-dark(#f8fbff, #0b1726);
+  color: var(--ink);
+}
+
+.landing-shell {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.landing-header {
+  min-height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.landing-logo-mark {
+  width: 34px;
+  height: 28px;
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.landing-logo-mark::before,
+.landing-logo-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.landing-logo-mark::before {
+  background: #47adf2;
+  clip-path: polygon(0 0, 50% 24%, 50% 76%, 0 100%);
+}
+
+.landing-logo-mark::after {
+  background: #0759e6;
+  clip-path: polygon(50% 24%, 100% 0, 100% 100%, 50% 76%);
+}
+
+.landing-header-note {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 70px);
+  padding: clamp(30px, 6vw, 76px) 0;
+}
+
+.landing-copy h1 {
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  margin: 0 0 20px;
+}
+
+.landing-copy h1 span {
+  color: light-dark(#0759e6, #93c5fd);
+}
+
+.landing-description {
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 490px;
+}
+
+.landing-auth {
+  margin-top: 32px;
+  display: grid;
+  gap: 12px;
+  max-width: 400px;
+}
+
+.landing-auth h2 {
+  margin: 0 0 2px;
+  font-size: 17px;
+}
+
+.landing-provider {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  justify-content: space-between;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+
+.landing-provider:hover {
+  border-color: light-dark(#0759e6, #93c5fd);
+  background: light-dark(#edf5ff, #173653);
+}
+
+.landing-provider span {
+  color: light-dark(#0759e6, #93c5fd);
+}
+
+.landing-local-form {
+  display: grid;
+  gap: 10px;
+}
+
+.landing-local-form label {
+  font-size: 13px;
+  color: var(--soft);
+  margin: 0;
+}
+
+.landing-local-form input,
+.landing-local-form button {
+  min-height: 48px;
+  border-radius: 12px;
+}
+
+.landing-error {
+  font-size: 14px;
+  color: var(--bad);
+  overflow-wrap: anywhere;
+}
+
+/* 서비스 미리보기: 클릭할 수 있는 실제 학습 데이터가 아닌 예시 */
+.landing-preview {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 24px 70px light-dark(#163e7917, #00000035);
+  overflow: hidden;
+}
+
+.preview-top {
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.preview-top span,
+.preview-section-title span {
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.preview-body {
+  padding: 20px;
+}
+
+.preview-banner {
+  padding: 18px;
+  border-radius: 15px;
+  background: light-dark(#e5f2ff, #132d49);
+}
+
+.preview-banner > span {
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.preview-banner h2 {
+  font-size: clamp(20px, 2.2vw, 27px);
+  margin-top: 5px;
+  letter-spacing: -0.035em;
+}
+
+.preview-banner h2 em {
+  color: light-dark(#0759e6, #93c5fd);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.landing-preview .curve .memory,
+.landing-preview .curve .lift {
+  stroke: light-dark(#0759e6, #93c5fd);
+}
+
+.landing-preview .curve .axis {
+  stroke: var(--soft);
+}
+
+.landing-preview .curve .forgotten {
+  stroke: #80a9dd;
+}
+
+.landing-preview .curve .dot {
+  fill: light-dark(#0759e6, #93c5fd);
+  stroke: light-dark(#0759e6, #93c5fd);
+}
+
+.landing-preview .curve .dot.empty {
+  fill: light-dark(#e5f2ff, #132d49);
+}
+
+.landing-preview .curve text {
+  fill: var(--ink);
+}
+
+.preview-section-title {
+  margin: 22px 0 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview-problem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.preview-problem div {
+  display: grid;
+  gap: 3px;
+}
+
+.preview-problem small {
+  font-size: 12px;
+}
+
+.preview-problem > span {
+  background: light-dark(#eaf2ff, #173653);
+  color: light-dark(#1759bc, #93c5fd);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  flex: none;
+}
+
+.preview-schedule {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.preview-schedule > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  background: light-dark(#f3f7fc, #14263a);
+  border-radius: 8px;
+}
+
+.preview-schedule span {
+  color: var(--soft);
+  font-size: 11px;
+}
+
+.preview-schedule strong {
+  font-size: 16px;
+}
+
+/* 서비스 기능 소개 */
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.landing-features article {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.landing-features strong {
+  font-size: 16px;
+}
+
+.landing-features p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+@media (max-width: 820px) {
+  .landing-shell {
+    width: calc(100% - 36px);
+  }
+  .landing-header {
+    min-height: 64px;
+  }
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 34px 0;
+  }
+  .landing-auth {
+    max-width: 100%;
+  }
+  .landing-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 460px) {
+  .landing-shell {
+    width: calc(100% - 28px);
+  }
+  .landing-copy h1 {
+    font-size: 32px;
+  }
+  .preview-body {
+    padding: 14px;
+  }
+  .preview-banner {
+    padding: 14px;
+  }
+  .preview-schedule > div {
+    padding: 8px;
+  }
+}
