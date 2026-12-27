@@ -80,7 +80,11 @@ export default function UpcomingReviews({ cards, today }) {
 
                         {problems.map(card => (
 
-                            <div className="upcoming-card" key={card.id}>
+                            <a
+                                className="upcoming-card"
+                                key={card.id}
+                                href={`#review-${card.id}`}
+                            >
 
                                 <div className="upcoming-card-top">
 
@@ -119,7 +123,7 @@ export default function UpcomingReviews({ cards, today }) {
                                     ))}
                                 </div>
 
-                            </div>
+                            </a>
                         ))}
 
                     </div>

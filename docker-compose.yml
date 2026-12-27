@@ -24,7 +24,7 @@ services:
       DB_URL: jdbc:mysql://db:3306/cote_review?allowPublicKeyRetrieval=true&useSSL=false
       DB_USERNAME: cote
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
       - app-data:/app/data
 

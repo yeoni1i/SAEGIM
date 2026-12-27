@@ -1,0 +1,51 @@
+/* 내 문제: 검색, 수정, 이력, 관리 */
+
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 8px; }
+.detail { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; padding: 4px 0 28px; }
+.history { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.history span { display: inline-block; min-width: 7.5em; color: var(--soft); }
+
+@media (max-width: 720px) {
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filters input { grid-column: 1 / -1; }
+  .filters select { padding-inline: 8px; font-size: 16px; }
+  .detail { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
+/* 내 문제 목록 */
+
+.problem-list-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.problem-list-row > .row {
+    flex: 1;
+    transition: background 0.2s;
+}
+
+.problem-list-row > .row:hover {
+    background: light-dark(#f3f7fd, #173653);
+}
+
+.manage-button {
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.manage-button:hover {
+    background: light-dark(#edf4ff, #173653);
+}
+
+@media (max-width: 600px) {
+    .problem-list-row {
+        gap: 8px;
+    }
+
+    .manage-button {
+        padding: 8px 12px;
+    }
+}

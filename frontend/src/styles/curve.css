@@ -1,0 +1,104 @@
+/* 로그인과 오늘 페이지가 공유하는 배너 및 망각곡선 */
+
+.band { background: var(--field); color: var(--field-ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 40px; align-items: center; padding: 28px max(4vw, 16px) 32px; }
+.band p { margin-bottom: 20px; }
+
+.curve { width: 100%; height: auto; display: block; font-size: 15px; }
+.curve text { fill: var(--field-ink); }
+.curve .count { font-weight: 700; font-size: 18px; }
+.curve .axis { stroke: var(--field-ink); stroke-width: 1.5; }
+.curve .memory { fill: none; stroke: var(--field-ink); stroke-width: 3; stroke-linecap: round; }
+.curve .forgotten { fill: none; stroke: var(--field-ink); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.curve .lift { stroke: var(--field-ink); stroke-width: 1.5; }
+.curve .dot { fill: var(--point); stroke: var(--field-ink); stroke-width: 2; }
+.curve .dot.empty { fill: var(--field); }
+
+.band h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+@media (max-width: 720px) {
+  .band { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
+  .band p { margin-bottom: 14px; }
+}
+
+/* V2 기억 변화 비교 그래프 */
+.retention-curve {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.retention-curve .retention-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  opacity: .8;
+}
+
+.retention-curve .retention-axis {
+  stroke: var(--soft);
+  stroke-width: 1;
+  opacity: .65;
+}
+
+.retention-curve .retention-memory {
+  stroke: var(--main);
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.retention-curve .retention-forgotten {
+  stroke: #94a3b8;
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+}
+
+.retention-curve .retention-fill-top {
+  stop-color: var(--main);
+  stop-opacity: .25;
+}
+
+.retention-curve .retention-fill-bottom {
+  stop-color: var(--main);
+  stop-opacity: .035;
+}
+
+.retention-curve .retention-dot {
+  stroke: var(--main);
+  fill: var(--main);
+  stroke-width: 1.5;
+}
+
+.retention-curve .retention-dot.empty {
+  fill: var(--bg);
+}
+
+.retention-curve .retention-caption {
+  fill: var(--soft);
+  font-size: 11px;
+}
+
+.retention-curve .retention-day {
+  fill: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.retention-curve .retention-count {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.retention-curve .retention-note {
+  fill: var(--soft);
+  font-size: 10px;
+}
